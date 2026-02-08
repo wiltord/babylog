@@ -19,6 +19,13 @@ func New(repo *repository.Repository) *Handler {
 }
 
 func (h *Handler) Register(r *gin.Engine) {
+	r.GET("/", func(c *gin.Context) {
+		c.JSON(http.StatusOK, gin.H{
+			"service": "babylog-api",
+			"status":  "ok",
+		})
+	})
+
 	r.GET("/health", func(c *gin.Context) {
 		c.JSON(http.StatusOK, gin.H{"status": "ok"})
 	})
