@@ -46,6 +46,7 @@ Decision ledger reference: `DECISIONS.md` (IDs cited inline).
 - [x] Add Dockerfiles for backend and mobile dev container (`D-018`).
 - [x] Compose stack for postgres + api + mobile (`D-019`).
 - [x] Add environment templates and startup docs (`D-020`).
+- [x] Add dual-environment compose strategy for local Docker + Unraid (`D-022`).
 
 ## 5) Quality checks and final pass
 - [x] Run backend tests/lint where feasible. (Static feasibility check complete; blocked on runtime because `go` toolchain unavailable in current session)

@@ -1,0 +1,39 @@
+name: babylog
+
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: babylog-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-babylog}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-babylog}
+      POSTGRES_DB: ${POSTGRES_DB:-babylog}
+    ports:
+      - "${DB_HOST_PORT:-5432}:5432"
+    volumes:
+      - ${POSTGRES_DATA_DIR:-db-data}:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-babylog} -d ${POSTGRES_DB:-babylog}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    image: babylog-api:local
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: babylog-api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://${POSTGRES_USER:-babylog}:${POSTGRES_PASSWORD:-babylog}@db:5432/${POSTGRES_DB:-babylog}?sslmode=disable
+      PORT: 8080
+    ports:
+      - "${API_HOST_PORT:-8080}:8080"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

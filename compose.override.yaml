@@ -1,0 +1,17 @@
+services:
+  mobile:
+    image: babylog-mobile:local
+    build:
+      context: ./mobile
+      dockerfile: Dockerfile
+    container_name: babylog-mobile
+    environment:
+      EXPO_PUBLIC_API_URL: ${MOBILE_API_BASE_URL:-http://host.docker.internal:8080/api/v1}
+    ports:
+      - "${MOBILE_WEB_PORT:-8081}:8081"
+      - "${MOBILE_EXPO_PORT:-19000}:19000"
+      - "${MOBILE_EXPO_PORT_ALT:-19001}:19001"
+    depends_on:
+      - api
+    profiles:
+      - mobile

@@ -104,3 +104,14 @@ Last updated: 2026-02-08
 - Tradeoff considered:
 - Immediate full charting would require additional aggregation endpoints and testing.
 - Snapshot trends are less powerful but keep product coherent and shippable.
+
+## D-022: Local Docker + Unraid compatibility model
+- Decision: Adopt layered Compose configuration:
+- `compose.yaml` as base (`db`, `api`)
+- `compose.override.yaml` for local development additions (mobile profile)
+- `compose.unraid.yaml` for Unraid runtime overrides
+- Why: This pattern minimizes duplication and keeps environment-specific behavior explicit and maintainable.
+- Tradeoff considered:
+- One monolithic compose file is simpler at first but becomes brittle across environments.
+- Full duplication per environment increases drift risk.
+- Outcome: layered files + environment templates.
