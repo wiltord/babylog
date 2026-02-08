@@ -1,0 +1,12 @@
+# macOS
+.DS_Store
+
+# Node/Expo
+mobile/node_modules
+mobile/.expo
+
+# Go
+backend/bin
+
+# Env files
+.env
